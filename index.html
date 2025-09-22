@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartRefill</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f4ff;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 0 12px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #007BFF;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .scan-button {
+      background-color: #007BFF;
+      color: #fff;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      margin: 30px 0;
+      cursor: pointer;
+    }
+
+    .galon-status {
+      display: none;
+      align-items: center;
+      flex-direction: column;
+      margin-bottom: 30px;
+    }
+
+    .circle-green {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #28a745;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .galon-icon {
+      width: 60px;
+      filter: brightness(0) invert(1);
+    }
+
+    .status-text {
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      background-color: #28a745;
+      padding: 6px 16px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .history-title {
+      text-align: left;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .history-box {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .history-box strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .history-box small {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header>SmartRefill</header>
+  <hr>
+
+  <div class="container">
+
+    <!-- Galon Status (tampil setelah scan) -->
+    <div class="galon-status" id="galonStatus">
+      <div class="circle-green">
+        <img src="https://cdn-icons-png.flaticon.com/512/3722/3722075.png" class="galon-icon" alt="Galon">
+      </div>
+      <div class="status-text">AMAN – SIAP ISI ULANG</div>
+    </div>
+
+    <!-- Tombol scan -->
+    <button class="scan-button" onclick="scanGalon()">Cek Galon Baru</button>
+
+    <!-- Riwayat -->
+    <div class="history">
+      <div class="history-title">Riwayat Pengecekan</div>
+      <div id="historyList">
+        <!-- Riwayat akan ditambahkan di sini -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function scanGalon() {
+      // Tampilkan status galon
+      document.getElementById('galonStatus').style.display = 'flex';
+
+      // Ambil waktu saat ini
+      const now = new Date();
+      const tgl = now.toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      const jam = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit', hour12: false
+      });
+
+      // Buat elemen riwayat
+      const historyItem = document.createElement('div');
+      historyItem.className = 'history-box';
+      historyItem.innerHTML = `
+        <strong>QR-smartrefill TERDETEKSI</strong>
+        aman siap isi ulang<br>
+        <small>(${tgl} - ${jam} WIB)</small>
+      `;
+
+      // Tambahkan ke daftar riwayat
+      const list = document.getElementById('historyList');
+      list.insertBefore(historyItem, list.firstChild);
+    }
+  </script>
+
+</body>
+</html>
